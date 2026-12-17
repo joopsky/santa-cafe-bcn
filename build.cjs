@@ -1,4 +1,4 @@
-﻿const fs = require("node:fs"),
+const fs = require("node:fs"),
   { AR } = require("js-aruco2");
 const name = "ARUCO_MIP_36h12",
   id = 25;
@@ -6,7 +6,7 @@ const target = {
   nBits: 36,
   tau: 5,
   codeList: [AR.DICTIONARIES[name].codeList[id]],
-  mm: 110,
+  mm: 80,
 };
 fs.cpSync("src", "docs", { recursive: true });
 fs.writeFileSync("docs/target.json", JSON.stringify(target));

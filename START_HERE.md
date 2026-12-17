@@ -1,10 +1,10 @@
 # Santa AR · Barcelona
 
-[Open camera](https://joopsky.github.io/santa-cafe-bcn/) · [Calibration](https://joopsky.github.io/santa-cafe-bcn/?calibrate) · [Print A5](print/A5.pdf)
+[Open camera](https://joopsky.github.io/santa-cafe-bcn/) · [Calibration](https://joopsky.github.io/santa-cafe-bcn/?calibrate) · [Print A4](print/A4.pdf)
 
-1. Print the PDF on matte A5 portrait stock at actual size. Check the black tracking square measures 110 mm wide. Preserve the white margin.
+1. Print the PDF on matte A4 portrait stock at actual size. Check the black tracking square measures 80 mm wide. Preserve the white margin.
 2. With the owner's permission, mount the sheet upright on a rigid surface facing the camera, directly behind the centre of the left seat. Position the centre of the black square 80 cm above ground. Keep the entire square clear of the bench back and people.
-3. Scan the small QR, open in Safari or Chrome, allow camera access and step back until the whole bench fits. Aim straight at the large square. Sit on the right. If Santa is cropped, step back or turn the phone sideways. If tracking fails, move closer or select manual placement and drag Santa into position.
+3. Scan the large top QR, open in Safari or Chrome, allow camera access and step back until the whole bench fits. Aim straight at the smaller bottom square. Sit on the right. If Santa is cropped, step back or turn the phone sideways. If tracking fails, move closer or select manual placement and drag Santa into position.
 4. Verify the seat and boots. Take a test photo on both iPhone and Android and check saving and sharing before inviting visitors.
 
 ## Calibration
@@ -22,3 +22,5 @@ Source is in src and production in docs. Use Node 24, npm ci, npm run build, npx
 The build compiles ArUco MIP 36h12 ID 25 into docs/target.json and print/marker.svg. The detector loads this single code as local ID 0. Run python -m pip install -r requirements.txt and python sign.py to regenerate the print set and check both QR codes. The script checks the live page first. The optimized transparent image is included. Optional asset.py takes the original noel.png path as its argument to reproduce the crop.
 
 At close range Santa's projected size is limited so he fits more easily. Step back until he starts getting smaller before calibrating seat and boot alignment. The limit also applies to captured photos.
+
+Use the A4 layout only. The marker centre is 48 mm above the bottom edge. At longer distances a minimum size keeps Santa visible and may affect boot alignment. Move closer for calibration.

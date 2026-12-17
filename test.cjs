@@ -50,10 +50,10 @@ server.listen(0, "127.0.0.1", async () => {
           if (size)
             g.drawImage(
               img,
-              245 - (size * 74) / 110,
-              540 - (size * 126.5) / 110,
-              (size * 148) / 110,
-              (size * 210) / 110,
+              245 - (size * 105) / 80,
+              540 - (size * 249) / 80,
+              (size * 210) / 80,
+              (size * 297) / 80,
             );
         };
         if (!navigator.mediaDevices || !input.captureStream) {
@@ -82,11 +82,11 @@ server.listen(0, "127.0.0.1", async () => {
           if (!window.allow)
             throw new DOMException("Denied", "NotAllowedError");
           await paint();
-          return input.captureStream(24);
+          setInterval(() => g.fillRect(0, 0, 1, 1), 80); return input.captureStream(24);
         };
       },
       "data:image/png;base64," +
-        fs.readFileSync("print/A5.png").toString("base64"),
+        fs.readFileSync("print/A4.png").toString("base64"),
     );
     await p.goto(url + "?calibrate");
     await p.waitForSelector("#start:enabled");
@@ -102,15 +102,16 @@ server.listen(0, "127.0.0.1", async () => {
     const ready = () => p.waitForSelector("#snap:enabled");
     await ready();
     await p.screenshot({ path: "../live.png" });
-    for (const size of [175, 42, 32, 55]) {
+    for (const size of [175, 42, 26, 32, 55]) {
       await p.evaluate(() => paint(0));
       await p.waitForSelector("#snap:disabled");
       await p.evaluate((s) => paint(s), size);
       await ready();
       const height = await p.evaluate(() => window.santaHeight);
       console.log("marker", size, "height fraction", height);
-      if (size === 175) assert(height > 0.47 && height < 0.51);
-      if (size === 32) assert(height < 0.4);
+      if (size === 175) assert(height > 0.60 && height < 0.62);
+      if (size === 32) assert(height > 0.41 && height < 0.48);
+      if (size === 26) assert(Math.abs(height - 0.44) < 0.01);
     }
     await p.click("#snap");
     await p.waitForSelector("#photo");
@@ -170,5 +171,7 @@ server.listen(0, "127.0.0.1", async () => {
     server.close();
   }
 });
+
+
 
 

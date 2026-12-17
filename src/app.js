@@ -1,12 +1,12 @@
-﻿import { AR } from "js-aruco2";
+import { AR } from "js-aruco2";
 const $ = (s) => document.querySelector(s),
   ui = Object.fromEntries(
     [...document.querySelectorAll("[id]")].map((e) => [e.id, e]),
   );
 const messages = [
-  "¡Hola, Papá Noel!|Apunta al cuadrado negro del cartel y siéntate a la derecha del banco.|Abrir cámara|Tus fotos se quedan en tu móvil.|Encuadra el cuadrado negro completo o usa el modo manual.|Modo manual|Automático|Arrastra a Papá Noel y ajusta su tamaño.|Repetir|Guardar|Compartir|También puedes mantener pulsada la foto para guardarla.|Guardar|Reiniciar|Permite el acceso a la cámara en los ajustes de Safari o Chrome y vuelve a intentarlo.|Cámara no disponible. Cierra otras apps de cámara y vuelve a abrir esta página en Safari o Chrome.|Sin conexión. Recarga la página.|Guardado|Horizontal,Vertical,Profundidad,Altura,Giro,Sombra X,Sombra Y,Opacidad",
-  "Hola, Pare Noel!|Enquadra el quadrat negre del cartell i seu a la dreta del banc.|Obre la càmera|Les fotos es queden al mòbil.|Enquadra tot el quadrat negre o fes servir el mode manual.|Mode manual|Automàtic|Arrossega el Pare Noel i ajusta’n la mida.|Repeteix|Desa|Comparteix|També pots mantenir premuda la foto per desar-la.|Desa|Reinicia|Permet l’accés a la càmera als ajustos de Safari o Chrome i torna-ho a provar.|Càmera no disponible. Tanca altres apps de càmera i obre la pàgina a Safari o Chrome.|Sense connexió. Torna a carregar la pàgina.|Desat|Horitzontal,Vertical,Profunditat,Alçada,Gir,Ombra X,Ombra Y,Opacitat",
-  "Hello, Santa!|Frame the black square on the sign and sit on the right side of the bench.|Open camera|Your photos stay on your phone.|Frame the entire black square or try manual placement.|Place manually|Automatic|Drag Santa into place and adjust his size.|Retake|Save|Share|You can also press and hold the photo to save it.|Save|Reset|Allow camera access in Safari or Chrome settings and try again.|Camera unavailable. Close other camera apps and reopen in Safari or Chrome.|Offline. Reload the page.|Saved|Horizontal,Vertical,Depth,Height,Rotation,Shadow X,Shadow Y,Opacity",
+  "¡Hola, Papá Noel!|Apunta al cuadrado pequeño del cartel y siéntate a la derecha del banco.|Abrir cámara|Tus fotos se quedan en tu móvil.|Encuadra el cuadrado pequeño completo o usa el modo manual.|Modo manual|Automático|Arrastra a Papá Noel y ajusta su tamaño.|Repetir|Guardar|Compartir|También puedes mantener pulsada la foto para guardarla.|Guardar|Reiniciar|Permite el acceso a la cámara en los ajustes de Safari o Chrome y vuelve a intentarlo.|Cámara no disponible. Cierra otras apps de cámara y vuelve a abrir esta página en Safari o Chrome.|Sin conexión. Recarga la página.|Guardado|Horizontal,Vertical,Profundidad,Altura,Giro,Sombra X,Sombra Y,Opacidad",
+  "Hola, Pare Noel!|Enquadra el quadrat petit del cartell i seu a la dreta del banc.|Obre la càmera|Les fotos es queden al mòbil.|Enquadra tot el quadrat petit o fes servir el mode manual.|Mode manual|Automàtic|Arrossega el Pare Noel i ajusta’n la mida.|Repeteix|Desa|Comparteix|També pots mantenir premuda la foto per desar-la.|Desa|Reinicia|Permet l’accés a la càmera als ajustos de Safari o Chrome i torna-ho a provar.|Càmera no disponible. Tanca altres apps de càmera i obre la pàgina a Safari o Chrome.|Sense connexió. Torna a carregar la pàgina.|Desat|Horitzontal,Vertical,Profunditat,Alçada,Gir,Ombra X,Ombra Y,Opacitat",
+  "Hello, Santa!|Frame the smaller square on the sign and sit on the right side of the bench.|Open camera|Your photos stay on your phone.|Frame the entire smaller square or try manual placement.|Place manually|Automatic|Drag Santa into place and adjust his size.|Retake|Save|Share|You can also press and hold the photo to save it.|Save|Reset|Allow camera access in Safari or Chrome settings and try again.|Camera unavailable. Close other camera apps and reopen in Safari or Chrome.|Offline. Reload the page.|Saved|Horizontal,Vertical,Depth,Height,Rotation,Shadow X,Shadow Y,Opacity",
 ];
 const languages = ["es", "ca", "en"],
   lang = navigator.languages
@@ -243,7 +243,9 @@ function draw(now) {
     // At scanning distance, limit the entire placement around the marker.
     // Return to physical scale once the photographer has stepped back.
     const projected = pose.unit / z;
-    const unit = Math.min(projected, Math.min(h * 0.72, w * 1.06) / p.height);
+    // Keep phone-sized targets readable without enlarging depth parallax.
+    const minimum = Math.min(h * 0.44, w * 0.96) / 138;
+    const unit = Math.min(Math.max(projected, minimum), Math.min(h * 0.72, w * 1.32) / p.height);
     const parallax = (1 / z - 1) * (unit / projected);
     ctx.translate((pose.x - w / 2) * parallax, (pose.y - h / 2) * parallax);
     ctx.scale(unit, unit);
