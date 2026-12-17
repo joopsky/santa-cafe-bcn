@@ -160,10 +160,23 @@ function track(now) {
     sample.height = h;
   }
   sc.drawImage(canvas, 0, 0, w, h);
+  const frame = sc.getImageData(0, 0, w, h);
+  // Reflections on the café window can split the black marker border.
+  // Alternate a high-contrast frame with normal detection after a miss.
+  if (contrastPass) {
+    const pixels = frame.data;
+    for (let i = 0; i < pixels.length; i += 4) {
+      const tone = pixels[i + 1] < 165 ? 0 : 255;
+      pixels[i] = pixels[i + 1] = pixels[i + 2] = tone;
+    }
+  }
   const marker = detector
-    .detect(sc.getImageData(0, 0, w, h))
+    .detect(frame)
     .sort((a, b) => a.hammingDistance - b.hammingDistance)[0];
-  if (!marker) return;
+  if (!marker) {
+    contrastPass = !contrastPass;
+    return;
+  }
   const [a, b, c, d] = marker.corners;
   const dx = b.x - a.x + c.x - d.x,
     dy = b.y - a.y + c.y - d.y;
@@ -195,6 +208,7 @@ function track(now) {
   pose = next;
   last = now;
 }
+let contrastPass = false;
 function draw(now) {
   const W = canvas.clientWidth,
     H = canvas.clientHeight,

@@ -1,4 +1,4 @@
-﻿const { chromium } = require("playwright"),
+const { chromium } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("fs");
 const server = require("http").createServer((req, res) => {
@@ -74,6 +74,7 @@ server.listen(0, "127.0.0.1", async () => {
         CanvasRenderingContext2D.prototype.drawImage = function (source, ...args) {
           if (source.id === "santa") {
             const m = this.getTransform();
+            window.bootY = m.f;
             window.santaHeight = Math.hypot(m.c, m.d) * args[3] / this.canvas.height;
           }
           return render.call(this, source, ...args);
@@ -109,9 +110,13 @@ server.listen(0, "127.0.0.1", async () => {
       await ready();
       const height = await p.evaluate(() => window.santaHeight);
       console.log("marker", size, "height fraction", height);
+      if (size === 32) {
+        const boots = await p.evaluate(() => window.bootY);
+        assert(boots > 926 && boots < 975, "bench floor alignment " + boots);
+      }
       if (size === 175) assert(height > 0.60 && height < 0.62);
-      if (size === 32) assert(height > 0.41 && height < 0.48);
-      if (size === 26) assert(Math.abs(height - 0.44) < 0.01);
+      if (size === 32) assert(height > 0.51 && height < 0.57);
+      if (size === 26) assert(Math.abs(height - 0.44 * 162 / 138) < 0.01);
     }
     await p.click("#snap");
     await p.waitForSelector("#photo");

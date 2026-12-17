@@ -12,3 +12,5 @@ Real Safari and Chrome devices, actual permission prompts, rear lens selection, 
 
 Close-range update: the Chromium simulation measured Santa at 61% of the portrait frame height with a 175 px marker, returning to 44% with a 26 px marker.
 
+
+Café calibration update supersedes earlier sizes. Fitted height 162, downward offset 18. At 26 px the simulated portrait height is 52%. Chromium and WebKit simulations passed. Local Chromium replay of the supplied 960 × 1280 storefront still detected the reflective marker with a contrast pass and placed the boot anchor at y = 1193 near the base of the left bench leg. Live on-site alignment remains unverified.
