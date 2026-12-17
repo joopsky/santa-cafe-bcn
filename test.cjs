@@ -21,7 +21,7 @@ const server = require("http").createServer((req, res) => {
   res.end(fs.readFileSync("docs" + path));
 });
 server.listen(0, "127.0.0.1", async () => {
-  const b = await chromium.launch();
+  const b = await (process.env.WEBKIT ? require("playwright").webkit : chromium).launch();
   try {
     const p = await b.newPage({
       viewport: { width: 390, height: 844 },
@@ -56,6 +56,20 @@ server.listen(0, "127.0.0.1", async () => {
               (size * 210) / 110,
             );
         };
+        if (!navigator.mediaDevices || !input.captureStream) {
+          // Windows WebKit has no camera pipeline. Supply synthetic frames directly.
+          Object.defineProperty(navigator,"mediaDevices",{value:{}})
+          const proto=HTMLVideoElement.prototype
+          Object.defineProperties(proto,{
+            videoWidth:{get:()=>input.width},videoHeight:{get:()=>input.height},
+            srcObject:{writable:true,value:null},play:{value:async()=>{}}
+          })
+          input.captureStream=()=>({active:true,getVideoTracks:()=>[{}],getTracks:()=>[]})
+          const draw=CanvasRenderingContext2D.prototype.drawImage
+          CanvasRenderingContext2D.prototype.drawImage=function(source,...args){
+            return draw.call(this,source instanceof HTMLVideoElement?input:source,...args)
+          }
+        }
         navigator.mediaDevices.getUserMedia = async () => {
           if (!window.allow)
             throw new DOMException("Denied", "NotAllowedError");
@@ -145,3 +159,5 @@ server.listen(0, "127.0.0.1", async () => {
     server.close();
   }
 });
+
+
