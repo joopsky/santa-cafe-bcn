@@ -1,0 +1,18 @@
+﻿<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073e34"><title>Noel · Barcelona</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<select id="lang" aria-label="Idioma"><option>ES</option><option>CA</option><option>EN</option></select>
+<main id="home">
+<div class="scene"><div class="halo"></div><img id="santa" src="santa.png" alt="Noel"></div>
+<section><small>✦　 BARCELONA　 ✦</small><h1 data-i="0"></h1><p data-i="1"></p>
+<button id="start" class="primary"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg><span data-i="2"></span></button>
+<p id="error" role="alert"></p><footer data-i="3"></footer></section></main>
+<video muted playsinline hidden></video>
+<div id="live" hidden><canvas></canvas><button id="close" aria-label="Salir">×</button>
+<aside id="status"></aside>
+<div id="tools"><button id="mode"></button><input id="size" hidden type="range" min="15" max="150" aria-label="Scale"><button id="snap" aria-label="Foto"></button></div>
+<details hidden><summary>⚙</summary><div id="sliders"></div><button id="save" data-i="12"></button><button id="export">JSON ↓</button><button id="reset" data-i="13"></button></details></div>
+<div id="preview" hidden><img alt="Foto" id="photo"><p data-i="11"></p><nav><button id="again" data-i="8"></button><a id="download" download="Noel.jpg" data-i="9"></a><button class="primary" id="share" data-i="10"></button></nav></div>
+<script src="app.js"></script></body></html>
