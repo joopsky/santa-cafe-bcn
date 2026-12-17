@@ -70,6 +70,14 @@ server.listen(0, "127.0.0.1", async () => {
             return draw.call(this,source instanceof HTMLVideoElement?input:source,...args)
           }
         }
+        const render = CanvasRenderingContext2D.prototype.drawImage;
+        CanvasRenderingContext2D.prototype.drawImage = function (source, ...args) {
+          if (source.id === "santa") {
+            const m = this.getTransform();
+            window.santaHeight = Math.hypot(m.c, m.d) * args[3] / this.canvas.height;
+          }
+          return render.call(this, source, ...args);
+        };
         navigator.mediaDevices.getUserMedia = async () => {
           if (!window.allow)
             throw new DOMException("Denied", "NotAllowedError");
@@ -94,12 +102,15 @@ server.listen(0, "127.0.0.1", async () => {
     const ready = () => p.waitForSelector("#snap:enabled");
     await ready();
     await p.screenshot({ path: "../live.png" });
-    for (const size of [42, 32, 55]) {
+    for (const size of [175, 42, 32, 55]) {
       await p.evaluate(() => paint(0));
       await p.waitForSelector("#snap:disabled");
       await p.evaluate((s) => paint(s), size);
       await ready();
-      console.log("marker", size);
+      const height = await p.evaluate(() => window.santaHeight);
+      console.log("marker", size, "height fraction", height);
+      if (size === 175) assert(height > 0.47 && height < 0.51);
+      if (size === 32) assert(height < 0.4);
     }
     await p.click("#snap");
     await p.waitForSelector("#photo");

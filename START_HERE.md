@@ -20,3 +20,5 @@ Keep the URL, repository name and print scale unchanged. Inspect the sign after 
 Source is in src and production in docs. Use Node 24, npm ci, npm run build, npx playwright install chromium webkit, then npm test. Set WEBKIT=1 in the environment for Windows WebKit simulation. For a live check run node test.cjs https://joopsky.github.io/santa-cafe-bcn/ . Tests save simulator screenshots in the parent directory.
 
 The build compiles ArUco MIP 36h12 ID 25 into docs/target.json and print/marker.svg. The detector loads this single code as local ID 0. Run python -m pip install -r requirements.txt and python sign.py to regenerate the print set and check both QR codes. The script checks the live page first. The optimized transparent image is included. Optional asset.py takes the original noel.png path as its argument to reproduce the crop.
+
+At close range Santa's projected size is limited so he fits more easily. Step back until he starts getting smaller before calibrating seat and boot alignment. The limit also applies to captured photos.

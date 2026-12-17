@@ -235,17 +235,18 @@ function draw(now) {
     ctx.globalAlpha = Math.min(1, (850 - age) / 350);
     ctx.translate(pose.x, pose.y);
     ctx.rotate(pose.angle);
-    ctx.scale(pose.unit, pose.unit);
     // Approximate camera focal length for the depth adjustment, in pixels.
     const z = Math.max(
       0.55,
       1 - (p.depth * pose.unit) / (Math.max(vw, vh) * 0.88),
     );
-    ctx.translate(
-      ((pose.x - w / 2) * (1 / z - 1)) / pose.unit,
-      ((pose.y - h / 2) * (1 / z - 1)) / pose.unit,
-    );
-    ctx.scale(1 / z, 1 / z);
+    // At scanning distance, limit the entire placement around the marker.
+    // Return to physical scale once the photographer has stepped back.
+    const projected = pose.unit / z;
+    const unit = Math.min(projected, Math.min(h * 0.72, w * 1.06) / p.height);
+    const parallax = (1 / z - 1) * (unit / projected);
+    ctx.translate((pose.x - w / 2) * parallax, (pose.y - h / 2) * parallax);
+    ctx.scale(unit, unit);
     ctx.translate(p.x, 80 + p.y);
   }
   ctx.rotate((p.rotation * Math.PI) / 180);
